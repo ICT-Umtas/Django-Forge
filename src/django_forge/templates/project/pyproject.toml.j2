@@ -1,0 +1,11 @@
+[project]
+name = {{ distribution_name | tojson }}
+version = "0.1.0"
+description = {{ description | tojson }}
+requires-python = {{ python_required | tojson }}
+dependencies = [
+{% for dependency in dependencies %}    {{ dependency | tojson }},
+{% endfor %}]
+
+[tool.uv]
+package = false

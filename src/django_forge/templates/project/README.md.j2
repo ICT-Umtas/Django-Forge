@@ -1,0 +1,29 @@
+# {{ name }}
+
+{{ description }}
+
+This project is independent of Django Forge. Python {{ python_required }} is required.
+
+## Setup
+
+{% if manager == "uv" %}`uv sync` and `uv run python manage.py migrate`
+{% else %}Create a virtual environment with `python -m venv .venv`, activate it, then run
+`python -m pip install -r requirements.txt` and `python manage.py migrate`.
+{% endif %}
+Copy `.env.example` to `.env` and configure it before using an external database.
+Never commit `.env`. For production set a unique `DJANGO_SECRET_KEY`, configure
+`DJANGO_ALLOWED_HOSTS`, and set `DJANGO_SETTINGS_MODULE={{ package }}.settings.production`.
+Run `python manage.py check --deploy` before deploying.
+
+Development: `python manage.py runserver`.
+{% if server == "gunicorn" %}Production: `gunicorn {{ package }}.wsgi:application`.
+{% elif server == "waitress" %}Production: `waitress-serve {{ package }}.wsgi:application`.
+{% elif server == "uvicorn" %}Production: `uvicorn {{ package }}.asgi:application`.
+{% elif server == "daphne" %}Production: `daphne {{ package }}.asgi:application`.
+{% else %}The development server is not suitable for production; install a compatible production server.
+{% endif %}
+Health endpoint: `/api/{% if versioned %}v1/{% endif %}health/`.
+{% if docs %}API schema: `/api/schema/`; Swagger UI: `/api/docs/`.
+{% endif %}
+Applications live under `apps/`. Each contains `api/`, `migrations/`, `models/`,
+`selectors/`, `serializers/`, `services/`, and `views/`.

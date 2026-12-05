@@ -1,0 +1,6 @@
+from django.urls import include, path
+
+app_name = {{ app_name | pyrepr }}
+urlpatterns = [
+{% if app_name == "core" %}    path("", include("apps.core.api.urls")),
+{% endif %}]

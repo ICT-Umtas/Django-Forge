@@ -1,0 +1,3 @@
+PROJECT_APPS = [
+{% for name in apps %}    "apps.{{ name }}",
+{% endfor %}]

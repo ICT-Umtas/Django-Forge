@@ -8,6 +8,17 @@ Dikembangkan oleh **Unit ICT & Laboratorium — Universitas Muhammadiyah Tasikma
 
 ---
 
+## Status implementasi
+
+Implementasi awal menyediakan generator backend, lima perintah CLI, template
+Django dan struktur package aplikasi yang mengikuti Umtas-SI-PKL, serta pengujian
+integrasi dasar. Daftar di bawah tetap menjadi roadmap, bukan klaim bahwa semua
+butir telah selesai. Fitur lanjutan pada bagian 12 tetap di luar cakupan awal.
+Penerbitan PyPI, rilis resmi, pilihan lisensi, dan pengujian database eksternal
+masih perlu dikerjakan sebelum seluruh kriteria rilis MVP dapat dipenuhi.
+
+---
+
 # 1. Project Overview
 
 ## 1.1. Project Description

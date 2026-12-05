@@ -1,0 +1,39 @@
+from django.contrib import admin
+from django.http import JsonResponse
+from django.urls import include, path
+from {{ package }}.project_apps import PROJECT_APPS
+{% if docs %}from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
+from drf_spectacular.utils import extend_schema, inline_serializer
+from rest_framework import serializers
+{% endif %}
+{% if api == "drf" %}from rest_framework.decorators import api_view
+from rest_framework.response import Response
+
+
+{% if docs %}@extend_schema(responses=inline_serializer(name="HealthStatus", fields={"status": serializers.CharField()}))
+{% endif %}@api_view(["GET"])
+def health(request):
+    return Response({"status": "ok"})
+{% elif api == "ninja" %}from ninja import NinjaAPI
+
+api = NinjaAPI()
+
+
+@api.get("/health/")
+def health(request):
+    return {"status": "ok"}
+{% else %}
+def health(request):
+    return JsonResponse({"status": "ok"})
+{% endif %}
+
+urlpatterns = [
+    path("admin/", admin.site.urls),
+{% if api == "ninja" %}    path("api/{% if versioned %}v1/{% endif %}", api.urls),
+{% else %}    path("api/{% if versioned %}v1/{% endif %}health/", health, name="health"),
+{% endif %}{% if docs %}    path("api/schema/", SpectacularAPIView.as_view(), name="schema"),
+    path("api/docs/", SpectacularSwaggerView.as_view(url_name="schema"), name="swagger-ui"),
+{% endif %}]
+
+for project_app in PROJECT_APPS:
+    urlpatterns.append(path(f"{project_app.rsplit('.', 1)[-1]}/", include(f"{project_app}.urls")))
