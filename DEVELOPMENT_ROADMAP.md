@@ -18,7 +18,8 @@ yang belum selesai maupun yang baru sebagian. Fitur lanjutan pada bagian 12
 tetap di luar cakupan awal.
 Penerbitan PyPI, rilis resmi, pilihan lisensi, dan pengujian database eksternal
 masih perlu dikerjakan sebelum seluruh kriteria rilis MVP dapat dipenuhi.
-Pengujian CI Windows masih gagal; Linux dan macOS sudah berhasil.
+Perbaikan newline untuk CI Windows dan workflow publikasi PyPI sedang
+dipersiapkan; hasil CI dan publikasi pertama masih perlu diverifikasi.
 
 ---
 

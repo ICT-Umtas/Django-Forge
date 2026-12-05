@@ -16,6 +16,9 @@ python -m pip install .
 django-forge --help
 ```
 
+Nama distribusi untuk publikasi adalah `ict-umtas-django-forge`; perintah CLI
+tetap `django-forge`. Nama `django-forge` di PyPI sudah digunakan proyek lain.
+
 ## Membuat proyek
 
 ```bash
@@ -79,3 +82,29 @@ Generator berada di `src/django_forge`, template Jinja2 di `templates/`, dan
 pengujian di `tests/`. Django settings dan file aplikasi di-render dari template;
 dependency dipilih melalui `ProjectConfig`. Jalankan pengujian setelah mengubah
 template, termasuk migrasi dan pemeriksaan endpoint proyek hasil generator.
+
+## Publikasi PyPI
+
+Workflow `.github/workflows/publish.yml` menggunakan PyPI Trusted Publishing
+(OIDC), tanpa API token. Sebelum rilis pertama:
+
+1. Di GitHub, buat environment `django-forge` pada pengaturan repository;
+   tambahkan protection rules atau reviewer sesuai kebijakan tim.
+2. Di PyPI, buat **pending publisher** untuk project
+   `ict-umtas-django-forge` dengan owner `ICT-Umtas`, repository
+   `Django-Forge`, **Workflow name** `publish.yml` (hanya nama berkas,
+   bukan `.github/workflows/`), dan **Environment name** `django-forge`.
+   Untuk proyek yang sudah ada dan dikelola akun Anda, tambahkan trusted
+   publisher pada pengaturan proyek tersebut.
+3. Setelah PR ini di-merge, pastikan nama proyek masih tersedia dan samakan versi
+   di `pyproject.toml` dan `src/django_forge/__init__.py`. Buat tag `v<versi>`
+   pada commit yang sudah ada di `main`, lalu publikasikan GitHub Release untuk
+   tag tersebut, misalnya `v0.1.0`.
+
+Rilis memicu pengujian lintas platform, pemeriksaan tag dan sumber, build wheel
+dan sdist, serta pemeriksaan metadata sebelum mengirim artefak ke PyPI.
+Publikasi gagal jika tes gagal, tag tidak cocok dengan versi package, commit
+tag tidak termasuk dalam `main`, atau konfigurasi Trusted Publisher/environment
+tidak cocok. PyPI tidak mengizinkan versi yang sudah dipublikasikan diunggah
+ulang: naikkan versi dan buat tag serta release baru untuk rilis berikutnya.
+Workflow ini tidak memublikasikan package saat PR dibuat atau di-merge.

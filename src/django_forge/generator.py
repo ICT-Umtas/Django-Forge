@@ -109,7 +109,7 @@ def add_app(root: Path, name: str) -> None:
     old_apps = apps_file.read_bytes()
     old_metadata = metadata_file.read_bytes()
     expected = render("project/project_apps.py.j2", config.context()).encode("utf-8")
-    if old_apps != expected:
+    if old_apps.replace(b"\r\n", b"\n") != expected:
         raise ValueError("project_apps.py was modified; reconcile it with the metadata before adding an app.")
     config.apps.append(name)
     config.validate()
