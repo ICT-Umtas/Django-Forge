@@ -44,6 +44,14 @@ def test_add_app_registers_and_preserves_existing_changes(tmp_path):
     assert settings.read_text().endswith("# user change\n")
 
 
+def test_add_app_accepts_windows_line_endings(tmp_path):
+    root = generate(ProjectConfig(name="backend", api="native"), tmp_path / "backend")
+    settings = root / "config/project_apps.py"
+    settings.write_bytes(settings.read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n"))
+    add_app(root, "inventory")
+    assert '"apps.inventory"' in settings.read_text(encoding="utf-8")
+
+
 @pytest.mark.parametrize(
     "changes",
     [
