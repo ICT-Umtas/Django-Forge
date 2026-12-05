@@ -8,6 +8,20 @@ Dikembangkan oleh **Unit ICT & Laboratorium — Universitas Muhammadiyah Tasikma
 
 ---
 
+## Status implementasi
+
+Implementasi awal menyediakan generator backend, lima perintah CLI, template
+Django dan struktur package aplikasi yang mengikuti Umtas-SI-PKL, serta pengujian
+integrasi dasar. Checklist yang dicentang menunjukkan komponen yang sudah
+diimplementasikan atau diuji pada PR pertama; checklist kosong mencakup fitur
+yang belum selesai maupun yang baru sebagian. Fitur lanjutan pada bagian 12
+tetap di luar cakupan awal.
+Penerbitan PyPI, rilis resmi, pilihan lisensi, dan pengujian database eksternal
+masih perlu dikerjakan sebelum seluruh kriteria rilis MVP dapat dipenuhi.
+Pengujian CI Windows masih gagal; Linux dan macOS sudah berhasil.
+
+---
+
 # 1. Project Overview
 
 ## 1.1. Project Description
@@ -20,15 +34,15 @@ Django Forge tidak bertujuan menggantikan Django maupun membuat framework baru. 
 
 ## 1.2. Main Objectives
 
-- [ ] Mempermudah proses inisialisasi proyek Django.
-- [ ] Menghasilkan struktur folder dan file yang konsisten.
-- [ ] Menyediakan konfigurasi database yang fleksibel.
-- [ ] Menyediakan pilihan WSGI dan ASGI.
-- [ ] Menyediakan pilihan application server.
-- [ ] Menghasilkan Django Applications sesuai kebutuhan developer.
-- [ ] Menyediakan konfigurasi environment variables.
-- [ ] Menghasilkan proyek Backend API tanpa ketergantungan pada frontend.
-- [ ] Memastikan hasil generator dapat dikembangkan secara independen tanpa Django Forge.
+- [x] Mempermudah proses inisialisasi proyek Django.
+- [x] Menghasilkan struktur folder dan file yang konsisten.
+- [x] Menyediakan konfigurasi database yang fleksibel.
+- [x] Menyediakan pilihan WSGI dan ASGI.
+- [x] Menyediakan pilihan application server.
+- [x] Menghasilkan Django Applications sesuai kebutuhan developer.
+- [x] Menyediakan konfigurasi environment variables.
+- [x] Menghasilkan proyek Backend API tanpa ketergantungan pada frontend.
+- [x] Memastikan hasil generator dapat dikembangkan secara independen tanpa Django Forge.
 
 ## 1.3. Development Philosophy
 
@@ -49,11 +63,11 @@ Django Forge dikembangkan berdasarkan prinsip berikut:
 
 ## 2.1. Core Technologies
 
-- [ ] Python — Main Programming Language.
-- [ ] Typer — CLI Framework.
-- [ ] Rich — Terminal UI, formatting, tables, dan progress display.
-- [ ] Jinja2 — Template Engine.
-- [ ] pytest — Testing Framework.
+- [x] Python — Main Programming Language.
+- [x] Typer — CLI Framework.
+- [x] Rich — Terminal UI, formatting, tables, dan progress display.
+- [x] Jinja2 — Template Engine.
+- [x] pytest — Testing Framework.
 - [ ] uv — Dependency dan Development Environment Management.
 
 ## 2.2. Optional Technologies
@@ -62,7 +76,7 @@ Django Forge dikembangkan berdasarkan prinsip berikut:
 - [ ] PyYAML — YAML Configuration Support jika diperlukan.
 - [ ] tomllib / tomli — TOML Configuration Reader.
 - [ ] Ruff — Linting dan Formatting.
-- [ ] Hatchling atau uv_build — Python Package Build Backend.
+- [x] Hatchling atau uv_build — Python Package Build Backend.
 
 ## 2.3. Generated Project Dependencies
 
@@ -91,13 +105,13 @@ Django Forge harus memiliki command-line interface yang konsisten.
 
 ## 3.1. Main Commands
 
-- [ ] `django-forge create`
+- [x] `django-forge create`
   - Membuat proyek Django baru.
   - Menjalankan interactive project configuration.
   - Menghasilkan struktur folder dan file.
   - Memasang dependency yang dipilih.
 
-- [ ] `django-forge add-app`
+- [x] `django-forge add-app`
   - Membuat Django Application baru.
   - Menghasilkan struktur dasar application.
   - Mendaftarkan application ke konfigurasi Django.
@@ -113,20 +127,20 @@ Django Forge harus memiliki command-line interface yang konsisten.
   - Menampilkan versi Django dan Python.
   - Menampilkan konfigurasi database dan runtime jika tersedia.
 
-- [ ] `django-forge list-templates`
+- [x] `django-forge list-templates`
   - Menampilkan template yang tersedia.
   - Menampilkan informasi template dan kompatibilitasnya.
 
 ## 3.2. CLI Requirements
 
-- [ ] Memiliki help command.
-- [ ] Memiliki version command.
-- [ ] Memiliki error handling yang informatif.
-- [ ] Mendukung argument dan option CLI.
-- [ ] Mendukung interactive dan non-interactive mode.
+- [x] Memiliki help command.
+- [x] Memiliki version command.
+- [x] Memiliki error handling yang informatif.
+- [x] Mendukung argument dan option CLI.
+- [x] Mendukung interactive dan non-interactive mode.
 - [ ] Memiliki confirmation sebelum menimpa file.
-- [ ] Memiliki progress indicator ketika membuat proyek.
-- [ ] Menampilkan generation summary setelah proses selesai.
+- [x] Memiliki progress indicator ketika membuat proyek.
+- [x] Menampilkan generation summary setelah proses selesai.
 
 ---
 
@@ -136,82 +150,82 @@ Fitur utama Django Forge adalah interactive project creation wizard.
 
 ## 4.1. Basic Project Configuration
 
-- [ ] Project Name.
-- [ ] Project Directory.
-- [ ] Python Version Compatibility.
-- [ ] Django Version Selection.
-- [ ] Dependency Manager Selection.
-- [ ] Project Description.
-- [ ] Project Package Name.
+- [x] Project Name.
+- [x] Project Directory.
+- [x] Python Version Compatibility.
+- [x] Django Version Selection.
+- [x] Dependency Manager Selection.
+- [x] Project Description.
+- [x] Project Package Name.
 
 Validasi:
 
-- [ ] Memastikan nama proyek valid.
-- [ ] Memastikan direktori tujuan tersedia.
-- [ ] Mencegah penimpaan proyek tanpa konfirmasi.
-- [ ] Memastikan versi Python kompatibel dengan Django yang dipilih.
+- [x] Memastikan nama proyek valid.
+- [x] Memastikan direktori tujuan tersedia.
+- [x] Mencegah penimpaan proyek tanpa konfirmasi.
+- [x] Memastikan versi Python kompatibel dengan Django yang dipilih.
 
 ## 4.2. Database Configuration
 
 Database yang didukung:
 
-- [ ] SQLite.
-- [ ] PostgreSQL.
-- [ ] MySQL / MariaDB.
+- [x] SQLite.
+- [x] PostgreSQL.
+- [x] MySQL / MariaDB.
 
 Konfigurasi database:
 
-- [ ] Database Engine.
-- [ ] Database Name.
-- [ ] Database Host.
-- [ ] Database Port.
-- [ ] Database Username.
-- [ ] Database Password.
-- [ ] Environment Variable Configuration.
+- [x] Database Engine.
+- [x] Database Name.
+- [x] Database Host.
+- [x] Database Port.
+- [x] Database Username.
+- [x] Database Password.
+- [x] Environment Variable Configuration.
 
 Additional Features:
 
-- [ ] Generate `.env.example`.
-- [ ] Generate `.env` jika diminta.
-- [ ] Generate database configuration.
-- [ ] Memisahkan database configuration dari business logic.
-- [ ] Menyediakan konfigurasi SQLite sebagai default.
+- [x] Generate `.env.example`.
+- [x] Generate `.env` jika diminta.
+- [x] Generate database configuration.
+- [x] Memisahkan database configuration dari business logic.
+- [x] Menyediakan konfigurasi SQLite sebagai default.
 - [ ] Memvalidasi kelengkapan konfigurasi database.
 
 Security Requirements:
 
-- [ ] Tidak menampilkan password database pada terminal.
-- [ ] Tidak memasukkan credential ke Git.
-- [ ] Memastikan `.env` masuk ke `.gitignore`.
-- [ ] Tidak menyimpan credential dalam template yang dibagikan.
+- [x] Tidak menampilkan password database pada terminal.
+- [x] Tidak memasukkan credential ke Git.
+- [x] Memastikan `.env` masuk ke `.gitignore`.
+- [x] Tidak menyimpan credential dalam template yang dibagikan.
 
 ## 4.3. Application Runtime Configuration
 
 Pilihan interface:
 
-- [ ] WSGI.
-- [ ] ASGI.
+- [x] WSGI.
+- [x] ASGI.
 
 WSGI Server:
 
-- [ ] Gunicorn.
-- [ ] Waitress.
-- [ ] Django Development Server.
+- [x] Gunicorn.
+- [x] Waitress.
+- [x] Django Development Server.
 
 ASGI Server:
 
-- [ ] Uvicorn.
-- [ ] Daphne.
+- [x] Uvicorn.
+- [x] Daphne.
 - [ ] Django Development Server untuk kebutuhan development ASGI.
 
 Runtime Requirements:
 
-- [ ] Generate `wsgi.py`.
-- [ ] Generate `asgi.py`.
-- [ ] Generate runtime configuration.
-- [ ] Generate development run commands.
-- [ ] Generate production run commands.
-- [ ] Memastikan dependency runtime hanya dipasang sesuai pilihan.
+- [x] Generate `wsgi.py`.
+- [x] Generate `asgi.py`.
+- [x] Generate runtime configuration.
+- [x] Generate development run commands.
+- [x] Generate production run commands.
+- [x] Memastikan dependency runtime hanya dipasang sesuai pilihan.
 
 Catatan: `runserver` merupakan development server, bukan pilihan production server.
 
@@ -219,43 +233,48 @@ Catatan: `runserver` merupakan development server, bukan pilihan production serv
 
 Pilihan:
 
-- [ ] Django REST Framework.
-- [ ] Django Ninja.
-- [ ] Django Native Views.
-- [ ] Skip API Framework.
+- [x] Django REST Framework.
+- [x] Django Ninja.
+- [x] Django Native Views.
+- [x] Skip API Framework.
 
 Requirements:
 
-- [ ] Mengatur dependency berdasarkan pilihan.
-- [ ] Menghasilkan konfigurasi API.
-- [ ] Menghasilkan URL routing.
-- [ ] Menghasilkan API versioning structure jika dipilih.
-- [ ] Menyediakan endpoint health check.
+- [x] Mengatur dependency berdasarkan pilihan.
+- [x] Menghasilkan konfigurasi API.
+- [x] Menghasilkan URL routing.
+- [x] Menghasilkan API versioning structure jika dipilih.
+- [x] Menyediakan endpoint health check.
+
+Versioning saat ini berupa prefix URL, bukan direktori `api/v1/`.
 
 ## 4.5. Django Applications Configuration
 
 Default Applications:
 
-- [ ] Core.
-- [ ] Authentication.
-- [ ] Users.
+- [x] Core.
+- [x] Authentication.
+- [x] Users.
 
 Optional Applications:
 
 - [ ] Organizations.
 - [ ] Notifications.
 - [ ] Audit Logs.
-- [ ] Custom Applications.
+- [x] Custom Applications.
 
 Requirements:
 
-- [ ] Memungkinkan developer memilih aplikasi.
-- [ ] Memungkinkan developer menambahkan custom application.
-- [ ] Memastikan nama application valid.
-- [ ] Menghasilkan struktur application.
-- [ ] Mendaftarkan application ke `INSTALLED_APPS`.
-- [ ] Menghasilkan URL configuration jika diperlukan.
-- [ ] Menghindari duplikasi application registration.
+- [x] Memungkinkan developer memilih aplikasi.
+- [x] Memungkinkan developer menambahkan custom application.
+- [x] Memastikan nama application valid.
+- [x] Menghasilkan struktur application.
+- [x] Mendaftarkan application ke `INSTALLED_APPS`.
+- [x] Menghasilkan URL configuration jika diperlukan.
+- [x] Menghindari duplikasi application registration.
+
+Aplikasi bawaan dan custom yang dihasilkan berupa kerangka, bukan implementasi
+fitur autentikasi, pengguna, atau domain lainnya.
 
 ---
 
@@ -270,17 +289,19 @@ my_backend/
 │
 ├── apps/
 │   ├── core/
-│   │   ├── migrations/
 │   │   ├── api/
-│   │   │   └── v1/
-│   │   │       ├── views.py
-│   │   │       ├── serializers.py
-│   │   │       └── urls.py
-│   │   ├── models.py
-│   │   ├── services.py
+│   │   │   ├── views.py
+│   │   │   └── urls.py
+│   │   ├── migrations/
+│   │   ├── models/
+│   │   ├── selectors/
+│   │   ├── serializers/
+│   │   ├── services/
+│   │   ├── views/
 │   │   ├── admin.py
 │   │   ├── apps.py
-│   │   └── tests.py
+│   │   ├── tests.py
+│   │   └── urls.py
 │   │
 │   ├── authentication/
 │   └── users/
@@ -307,59 +328,62 @@ my_backend/
 
 ## 5.1. Core Structure
 
-- [ ] Generate root project directory.
-- [ ] Generate `manage.py`.
-- [ ] Generate `config/`.
-- [ ] Generate `apps/`.
-- [ ] Generate `tests/`.
-- [ ] Generate `pyproject.toml`.
-- [ ] Generate `.gitignore`.
-- [ ] Generate `.env.example`.
-- [ ] Generate `README.md`.
+- [x] Generate root project directory.
+- [x] Generate `manage.py`.
+- [x] Generate `config/`.
+- [x] Generate `apps/`.
+- [x] Generate `tests/`.
+- [x] Generate `pyproject.toml`.
+- [x] Generate `.gitignore`.
+- [x] Generate `.env.example`.
+- [x] Generate `README.md`.
 
 ## 5.2. Settings Management
 
-- [ ] Separate Base Settings.
-- [ ] Separate Development Settings.
-- [ ] Separate Production Settings.
-- [ ] Configure `DJANGO_SETTINGS_MODULE`.
-- [ ] Configure environment variables.
-- [ ] Configure database.
-- [ ] Configure installed applications.
-- [ ] Configure middleware.
-- [ ] Configure allowed hosts.
-- [ ] Configure CORS jika dipilih.
+- [x] Separate Base Settings.
+- [x] Separate Development Settings.
+- [x] Separate Production Settings.
+- [x] Configure `DJANGO_SETTINGS_MODULE`.
+- [x] Configure environment variables.
+- [x] Configure database.
+- [x] Configure installed applications.
+- [x] Configure middleware.
+- [x] Configure allowed hosts.
+- [x] Configure CORS jika dipilih.
 - [ ] Configure logging.
-- [ ] Configure timezone.
-- [ ] Configure static files.
-- [ ] Configure security settings.
+- [x] Configure timezone.
+- [x] Configure static files.
+- [x] Configure security settings.
 
 ## 5.3. API Structure
 
-- [ ] Generate API directory.
-- [ ] Generate API versioning.
-- [ ] Generate URL routing.
-- [ ] Generate views.
+- [x] Generate API directory.
+- [x] Generate API versioning.
+- [x] Generate URL routing.
+- [x] Generate views.
 - [ ] Generate serializers jika menggunakan DRF.
 - [ ] Generate API response examples.
-- [ ] Generate health check endpoint.
-- [ ] Generate API documentation configuration jika dipilih.
+- [x] Generate health check endpoint.
+- [x] Generate API documentation configuration jika dipilih.
 
 ## 5.4. Application Structure
 
 Setiap Django Application harus memiliki struktur yang konsisten.
 
-- [ ] `apps.py`.
-- [ ] `models.py`.
-- [ ] `admin.py`.
-- [ ] `services.py` jika dipilih.
-- [ ] `selectors.py` jika dipilih.
-- [ ] `urls.py`.
-- [ ] `tests.py` atau `tests/`.
-- [ ] `migrations/`.
-- [ ] `api/` jika aplikasi menyediakan API.
+- [x] `apps.py`.
+- [x] `models/`.
+- [x] `admin.py`.
+- [x] `services/`.
+- [x] `selectors/`.
+- [x] `serializers/`.
+- [x] `views/`.
+- [x] `urls.py`.
+- [x] `tests.py` atau `tests/`.
+- [x] `migrations/`.
+- [x] `api/`.
 
-Catatan: Services dan Selectors merupakan pola organisasi kode opsional, bukan kewajiban Django.
+Catatan: Services dan Selectors merupakan pola organisasi kode, bukan kewajiban
+Django. Generator saat ini selalu membuat package kosong untuk keduanya.
 
 ---
 
@@ -369,36 +393,40 @@ Generator Engine merupakan komponen utama yang bertanggung jawab menghasilkan fi
 
 ## 6.1. Template Management
 
-- [ ] Menggunakan Jinja2 sebagai template engine.
-- [ ] Memisahkan template berdasarkan kategori.
+- [x] Menggunakan Jinja2 sebagai template engine.
+- [x] Memisahkan template berdasarkan kategori.
 - [ ] Memisahkan template berdasarkan versi.
-- [ ] Memiliki template untuk konfigurasi Django.
-- [ ] Memiliki template untuk Django Applications.
-- [ ] Memiliki template untuk environment configuration.
-- [ ] Memiliki template untuk dependency configuration.
-- [ ] Memiliki template untuk README.
+- [x] Memiliki template untuk konfigurasi Django.
+- [x] Memiliki template untuk Django Applications.
+- [x] Memiliki template untuk environment configuration.
+- [x] Memiliki template untuk dependency configuration.
+- [x] Memiliki template untuk README.
 - [ ] Memiliki template metadata.
 
 ## 6.2. File Generation
 
-- [ ] Generate directory.
-- [ ] Generate file.
-- [ ] Render Jinja2 templates.
-- [ ] Replace template variables.
-- [ ] Handle existing files.
-- [ ] Handle invalid paths.
-- [ ] Handle permission errors.
+- [x] Generate directory.
+- [x] Generate file.
+- [x] Render Jinja2 templates.
+- [x] Replace template variables.
+- [x] Handle existing files.
+- [x] Handle invalid paths.
+- [x] Handle permission errors.
 - [ ] Support cross-platform paths.
-- [ ] Provide generation summary.
+- [x] Provide generation summary.
 
 ## 6.3. Generation Safety
 
-- [ ] Tidak menimpa file tanpa konfirmasi.
-- [ ] Memvalidasi destination path.
+- [x] Tidak menimpa file tanpa konfirmasi.
+- [x] Memvalidasi destination path.
 - [ ] Memastikan tidak ada path traversal.
-- [ ] Membersihkan temporary files jika generation gagal.
+- [x] Membersihkan temporary files jika generation gagal.
 - [ ] Menghindari proyek dalam kondisi setengah jadi.
-- [ ] Memberikan informasi kesalahan yang jelas.
+- [x] Memberikan informasi kesalahan yang jelas.
+
+Direktori tujuan yang sudah ada ditolak, bukan ditimpa setelah konfirmasi.
+Kegagalan instalasi dependency meninggalkan proyek hasil generator untuk
+diperbaiki atau diinstal ulang secara manual.
 
 ---
 
@@ -406,22 +434,22 @@ Generator Engine merupakan komponen utama yang bertanggung jawab menghasilkan fi
 
 ## 7.1. Dependency Selection
 
-- [ ] Menentukan dependency berdasarkan konfigurasi pengguna.
-- [ ] Memisahkan dependency utama dan optional.
-- [ ] Menghindari instalasi dependency yang tidak diperlukan.
+- [x] Menentukan dependency berdasarkan konfigurasi pengguna.
+- [x] Memisahkan dependency utama dan optional.
+- [x] Menghindari instalasi dependency yang tidak diperlukan.
 - [ ] Memeriksa kompatibilitas dependency.
 - [ ] Menentukan versi dependency yang kompatibel.
-- [ ] Menghasilkan dependency configuration.
+- [x] Menghasilkan dependency configuration.
 
 ## 7.2. Package Manager
 
-- [ ] Support uv.
-- [ ] Support pip + venv.
-- [ ] Generate `pyproject.toml`.
-- [ ] Generate `requirements.txt` jika diperlukan.
-- [ ] Menjalankan instalasi dependency berdasarkan pilihan pengguna.
-- [ ] Memberikan opsi skip dependency installation.
-- [ ] Menangani kegagalan instalasi.
+- [x] Support uv.
+- [x] Support pip + venv.
+- [x] Generate `pyproject.toml`.
+- [x] Generate `requirements.txt` jika diperlukan.
+- [x] Menjalankan instalasi dependency berdasarkan pilihan pengguna.
+- [x] Memberikan opsi skip dependency installation.
+- [x] Menangani kegagalan instalasi.
 
 ---
 
@@ -431,27 +459,31 @@ Django Forge harus memiliki mekanisme untuk memvalidasi hasil proyek.
 
 ## 8.1. Configuration Validation
 
-- [ ] Memeriksa keberadaan file konfigurasi.
+- [x] Memeriksa keberadaan file konfigurasi.
 - [ ] Memeriksa environment variables.
 - [ ] Memeriksa database configuration.
 - [ ] Memeriksa runtime configuration.
-- [ ] Memeriksa installed applications.
+- [x] Memeriksa installed applications.
 - [ ] Memeriksa URL configuration.
 
 ## 8.2. Django Validation
 
-- [ ] Menjalankan `manage.py check`.
-- [ ] Menjalankan `manage.py check --deploy` untuk konfigurasi production.
+- [x] Menjalankan `manage.py check`.
+- [x] Menjalankan `manage.py check --deploy` untuk konfigurasi production.
 - [ ] Memeriksa dependency installation.
 - [ ] Memeriksa migration configuration.
-- [ ] Menampilkan warning dan error.
+- [x] Menampilkan warning dan error.
 
 ## 8.3. Validation Output
 
-- [ ] Menampilkan validation summary.
+- [x] Menampilkan validation summary.
 - [ ] Menampilkan status setiap pemeriksaan.
 - [ ] Menampilkan solusi untuk kesalahan umum.
-- [ ] Menghasilkan exit code yang sesuai.
+- [x] Menghasilkan exit code yang sesuai.
+
+Validasi memeriksa sebagian struktur, registrasi aplikasi, dan konfigurasi
+database, lalu menjalankan Django system check; belum mencakup seluruh
+pemeriksaan environment, runtime, dependency, URL, dan migrasi secara terpisah.
 
 ---
 
@@ -459,37 +491,43 @@ Django Forge harus memiliki mekanisme untuk memvalidasi hasil proyek.
 
 ## 9.1. Unit Testing
 
-- [ ] Test CLI commands.
-- [ ] Test project configuration.
-- [ ] Test application configuration.
-- [ ] Test database configuration.
-- [ ] Test runtime configuration.
-- [ ] Test template rendering.
-- [ ] Test file generation.
-- [ ] Test input validation.
+- [x] Test CLI commands.
+- [x] Test project configuration.
+- [x] Test application configuration.
+- [x] Test database configuration.
+- [x] Test runtime configuration.
+- [x] Test template rendering.
+- [x] Test file generation.
+- [x] Test input validation.
 
 ## 9.2. Integration Testing
 
-- [ ] Generate Minimal API project.
-- [ ] Generate project menggunakan SQLite.
-- [ ] Generate project menggunakan PostgreSQL.
-- [ ] Generate project menggunakan MySQL.
-- [ ] Generate project menggunakan WSGI.
-- [ ] Generate project menggunakan ASGI.
-- [ ] Generate project menggunakan DRF.
-- [ ] Generate project menggunakan Django Ninja.
-- [ ] Generate project menggunakan Native Views.
-- [ ] Test migration.
-- [ ] Test Django system check.
-- [ ] Test API health check.
+- [x] Generate Minimal API project.
+- [x] Generate project menggunakan SQLite.
+- [x] Generate project menggunakan PostgreSQL.
+- [x] Generate project menggunakan MySQL.
+- [x] Generate project menggunakan WSGI.
+- [x] Generate project menggunakan ASGI.
+- [x] Generate project menggunakan DRF.
+- [x] Generate project menggunakan Django Ninja.
+- [x] Generate project menggunakan Native Views.
+- [x] Test migration.
+- [x] Test Django system check.
+- [x] Test API health check.
+
+Pengujian PostgreSQL dan MySQL baru mencakup hasil generasi konfigurasi, belum
+koneksi atau migrasi menggunakan server database. Pengujian migrasi dan
+system check menggunakan SQLite.
 
 ## 9.3. Cross Platform Testing
 
 - [ ] Test Windows.
-- [ ] Test Linux.
-- [ ] Test macOS.
+- [x] Test Linux.
+- [x] Test macOS.
 - [ ] Test Python compatibility.
-- [ ] Test dependency installation.
+- [x] Test dependency installation.
+
+Instalasi dependency diuji dengan pip; jalur uv masih perlu diverifikasi.
 
 ---
 
@@ -497,15 +535,15 @@ Django Forge harus memiliki mekanisme untuk memvalidasi hasil proyek.
 
 ## 10.1. User Documentation
 
-- [ ] Installation Guide.
-- [ ] Getting Started.
-- [ ] CLI Commands.
-- [ ] Project Creation Guide.
-- [ ] Database Configuration Guide.
-- [ ] Runtime Configuration Guide.
-- [ ] Django Applications Guide.
-- [ ] Generated Project Structure.
-- [ ] Troubleshooting.
+- [x] Installation Guide.
+- [x] Getting Started.
+- [x] CLI Commands.
+- [x] Project Creation Guide.
+- [x] Database Configuration Guide.
+- [x] Runtime Configuration Guide.
+- [x] Django Applications Guide.
+- [x] Generated Project Structure.
+- [x] Troubleshooting.
 
 ## 10.2. Developer Documentation
 
@@ -513,19 +551,19 @@ Django Forge harus memiliki mekanisme untuk memvalidasi hasil proyek.
 - [ ] Generator Engine Documentation.
 - [ ] Template Development Guide.
 - [ ] Contribution Guide.
-- [ ] Testing Guide.
+- [x] Testing Guide.
 - [ ] Release Guide.
 - [ ] Versioning Policy.
 
 ## 10.3. Repository Files
 
-- [ ] `README.md`.
+- [x] `README.md`.
 - [ ] `LICENSE`.
 - [ ] `CONTRIBUTING.md`.
 - [ ] `CODE_OF_CONDUCT.md`.
 - [ ] `SECURITY.md`.
 - [ ] `CHANGELOG.md`.
-- [ ] `DEVELOPMENT_ROADMAP.md`.
+- [x] `DEVELOPMENT_ROADMAP.md`.
 
 ---
 
@@ -533,24 +571,24 @@ Django Forge harus memiliki mekanisme untuk memvalidasi hasil proyek.
 
 ## 11.1. Python Package
 
-- [ ] Configure Python package metadata.
-- [ ] Configure CLI entry point.
-- [ ] Configure package build.
-- [ ] Configure package version.
-- [ ] Build distribution package.
-- [ ] Test installation locally.
+- [x] Configure Python package metadata.
+- [x] Configure CLI entry point.
+- [x] Configure package build.
+- [x] Configure package version.
+- [x] Build distribution package.
+- [x] Test installation locally.
 - [ ] Publish package to PyPI.
 - [ ] Verify installation melalui pip dan uv.
 
 ## 11.2. GitHub Repository
 
-- [ ] Create GitHub repository.
+- [x] Create GitHub repository.
 - [ ] Configure repository description.
 - [ ] Configure topics.
 - [ ] Configure issue templates.
 - [ ] Configure pull request template.
-- [ ] Configure GitHub Actions.
-- [ ] Configure automated tests.
+- [x] Configure GitHub Actions.
+- [x] Configure automated tests.
 - [ ] Configure release workflow.
 - [ ] Create initial release.
 
@@ -609,20 +647,20 @@ Fitur berikut tidak termasuk MVP dan hanya dikembangkan setelah generator dasar 
 
 Django Forge versi pertama dapat dinyatakan siap dirilis ketika seluruh kriteria berikut terpenuhi.
 
-- [ ] Developer dapat menginstal Django Forge.
-- [ ] Developer dapat membuat proyek Django baru.
-- [ ] Developer dapat memilih database.
-- [ ] Developer dapat memilih WSGI atau ASGI.
-- [ ] Developer dapat memilih application server yang sesuai.
-- [ ] Developer dapat memilih API Framework.
-- [ ] Developer dapat menentukan Django Applications.
-- [ ] Developer mendapatkan struktur proyek yang konsisten.
-- [ ] Developer mendapatkan environment configuration.
-- [ ] Dependency terpasang sesuai pilihan.
-- [ ] Proyek hasil generator berhasil menjalankan migration.
-- [ ] Proyek hasil generator berhasil melewati Django system check.
-- [ ] Proyek hasil generator dapat menjalankan API.
-- [ ] Dokumentasi instalasi dan penggunaan tersedia.
+- [x] Developer dapat menginstal Django Forge.
+- [x] Developer dapat membuat proyek Django baru.
+- [x] Developer dapat memilih database.
+- [x] Developer dapat memilih WSGI atau ASGI.
+- [x] Developer dapat memilih application server yang sesuai.
+- [x] Developer dapat memilih API Framework.
+- [x] Developer dapat menentukan Django Applications.
+- [x] Developer mendapatkan struktur proyek yang konsisten.
+- [x] Developer mendapatkan environment configuration.
+- [x] Dependency terpasang sesuai pilihan.
+- [x] Proyek hasil generator berhasil menjalankan migration.
+- [x] Proyek hasil generator berhasil melewati Django system check.
+- [x] Proyek hasil generator dapat menjalankan API.
+- [x] Dokumentasi instalasi dan penggunaan tersedia.
 - [ ] Automated tests berhasil dijalankan.
 - [ ] Package dapat didistribusikan melalui PyPI.
 
